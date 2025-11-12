@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohan Family Christmas Wordle 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Mountains of Christmas', cursive;
+  background: linear-gradient(to bottom, #8B4513, #5A2E0C);
+  color: #fff8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+h1 {
+  margin-top: 20px;
+  font-size: 3rem;
+  text-shadow: 3px 3px 6px #3b200a;
+  background-color: #d2691e;
+  padding: 15px 25px;
+  border: 6px solid #fff;
+  border-radius: 25px;
+  box-shadow: 0 0 30px #ffb6c1;
+  text-align: center;
+}
+#game {
+  display: grid;
+  grid-template-columns: repeat(5, 80px);
+  grid-gap: 12px;
+  margin-top: 40px;
+  background: #a0522d;
+  padding: 30px;
+  border-radius: 30px;
+  border: 12px solid #fff8f0;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+  z-index: 10;
+}
+.tile { width: 80px; height: 80px; perspective: 1000px; position: relative; }
+.front, .back {
+  width: 80px; height: 80px;
+  display: flex; justify-content: center; align-items: center;
+  border-radius: 15px; backface-visibility: hidden;
+  font-size: 2.5rem; font-weight: bold; text-transform: uppercase;
+  position: absolute; top: 0; left: 0;
+  transition: transform 0.6s ease-in-out;
+  box-shadow: inset 0 0 5px #fff; background-color: #deb887; color: #3b200a;
+}
+.back { transform: rotateX(180deg); }
+.tile.flip .front { transform: rotateX(180deg); }
+.tile.flip .back { transform: rotateX(0deg); }
+.correct { background-color: #4CAF50; color: white !important; }
+.present { background-color: #FFD700; color: black !important; }
+.absent { background-color: #8B4513; color: #fff8f0 !important; }
+#guess-input {
+  margin-top: 25px;
+  padding: 25px;
+  font-size: 2.5rem;
+  border: 5px solid #fff;
+  border-radius: 20px;
+  text-align: center;
+  background-color: #ffefd5;
+  color: #3b200a;
+  width: 450px;
+  box-shadow: 0 0 15px #fff;
+}
+button {
+  margin-top: 15px;
+  padding: 18px 35px;
+  font-size: 1.8rem;
+  border: 5px solid #fff;
+  border-radius: 20px;
+  background-color: #ff6f61;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 0 15px #fff;
+}
+button:hover { background-color: #e65c50; transform: scale(1.05);}
+#hint-btn { background-color: #6fa8dc; }
+#hint-btn:disabled { background-color: #999; cursor: not-allowed; }
+#message, #hint-message {
+  margin-top: 20px;
+  font-size: 1.4rem;
+  text-align: center;
+  background-color: rgba(255,255,255,0.1);
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 2px dotted #fff;
+  z-index: 10;
+  min-height: 2em;
+}
+
+/* --- Virtual keyboard --- */
+#keyboard {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 6px;
+  margin-top: 25px;
+  justify-items: center;
+  width: 95%;
+}
+.key {
+  width: 100%; height: 50px;
+  background-color: #deb887;
+  color: #3b200a;
+  font-weight: bold;
+  border-radius: 10px;
+  display: flex; justify-content: center; align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+.key.absent { background-color: red; color: white; }
+.key.correct { background-color: #4CAF50; color: white; }
+.key.present { background-color: #FFD700; color: black; }
+
+/* --- Snowflakes --- */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: white;
+  font-size: 1.5em;
+  animation: fall linear infinite;
+  z-index: 999;
+}
+@keyframes fall {0% { transform: translateY(0); opacity:1; } 100% { transform: translateY(100vh); opacity:0; }}
+
+/* --- Dancing gingerbread --- */
+.gingerbread { position: fixed; font-size: 3rem; animation: bounce 2s ease-in-out infinite; z-index: 10; }
+.gb-top-left { top: 10px; left: 10px; animation-delay: 0s; }
+.gb-top-right { top: 10px; right: 10px; animation-delay: 0.3s; }
+.gb-bottom-left { bottom: 10px; left: 10px; animation-delay: 0.6s; }
+.gb-bottom-right { bottom: 10px; right: 10px; animation-delay: 0.9s; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+/* --- Floating background gingerbread --- */
+.bg-gingerbread { position: fixed; opacity: 0.2; animation: floatRotate linear infinite; z-index: 1; }
+@keyframes floatRotate {0% { transform: translate(0,0) rotate(0deg);} 100% { transform: translate(50px,-1000px) rotate(360deg);}}
+
+</style>
+</head>
+<body>
+<h1>Mohan Family Christmas Wordle 2025 🍪🏠</h1>
+<div id="game"></div>
+<input type="text" id="guess-input" maxlength="5" placeholder="Type your word and press Enter">
+<button id="restart-btn" style="display:none;">Restart</button>
+<button id="hint-btn">Hint</button>
+<div id="message"></div>
+<div id="hint-message"></div>
+<div id="keyboard"></div>
+
+<div class="gingerbread gb-top-left">🍪</div>
+<div class="gingerbread gb-top-right">🍪</div>
+<div class="gingerbread gb-bottom-left">🍪</div>
+<div class="gingerbread gb-bottom-right">🍪</div>
+
+<script>
+// --- Words and hints ---
+const words = ["jolly","merry","angel","bells","elves","frost","candy","cocoa","stock","snowy"];
+const hints = {
+  jolly:["Synonym of cheerful","Santa often says it","It rhymes with 'holly'"],
+  merry:["Another word for happy","Often used in '___ Christmas!'","Starts with M"],
+  angel:["Heavenly being","Has wings","Starts with A"],
+  bells:["Ring them at Christmas","Metal instruments","Starts with B"],
+  elves:["Santa's helpers","Small and magical","Starts with E"],
+  frost:["Cold in the morning","Forms on windows","Starts with F"],
+  candy:["Sweet treat","Found in stockings","Starts with C"],
+  cocoa:["Hot chocolate base","Sweet winter drink","Starts with C"],
+  stock:["Hangs by fireplace","Often contains gifts","Starts with S"],
+  snowy:["White winter scene","Covers the ground","Starts with S"]
+};
+
+const game = document.getElementById("game");
+const message = document.getElementById("message");
+const hintMessage = document.getElementById("hint-message");
+const input = document.getElementById("guess-input");
+const restart = document.getElementById("restart-btn");
+const hintBtn = document.getElementById("hint-btn");
+const keyboardDiv = document.getElementById("keyboard");
+
+let correctWord = words[Math.floor(Math.random()*words.length)];
+let attempts=0;
+const maxAttempts=4;
+let hintsUsed=0;
+
+// --- Create tiles ---
+function createTiles(){
+  game.innerHTML="";
+  for(let i=0;i<maxAttempts*5;i++){
+    const tile=document.createElement("div");
+    tile.classList.add("tile");
+    const front=document.createElement("div"); front.classList.add("front");
+    const back=document.createElement("div"); back.classList.add("back");
+    tile.appendChild(front); tile.appendChild(back);
+    game.appendChild(tile);
+  }
+}
+
+// --- Create virtual keyboard ---
+function createKeyboard(){
+  keyboardDiv.innerHTML="";
+  const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  for(let l of letters){
+    const key=document.createElement("div");
+    key.classList.add("key");
+    key.textContent=l;
+    key.addEventListener("click", ()=>{
+      if(input.value.length<5) input.value += l.toLowerCase();
+    });
+    keyboardDiv.appendChild(key);
+  }
+}
+
+// --- Flip tiles sequential ---
+function flipTilesSequential(guess){
+  const rowStart=attempts*5;
+  const wordArr=correctWord.split("");
+  const guessArr=guess.split("");
+  const colors=Array(5).fill("absent");
+
+  // Green first
+  for(let i=0;i<5;i++){
+    if(guessArr[i]===wordArr[i]){
+      colors[i]="correct";
+      wordArr[i]=null;
+    }
+  }
+  // Yellow
+  for(let i=0;i<5;i++){
+    if(colors[i]==="correct") continue;
+    const index=wordArr.indexOf(guessArr[i]);
+    if(index!==-1){ colors[i]="present"; wordArr[index]=null; }
+  }
+
+  // Update keyboard
+  guessArr.forEach((letter,i)=>{
+    const key = Array.from(keyboardDiv.children).find(k=>k.textContent.toLowerCase()===letter);
+    if(colors[i]==="absent") key.classList.add("absent");
+    else if(colors[i]==="correct") key.classList.add("correct");
+    else if(colors[i]==="present") key.classList.add("present");
+  });
+
+  guessArr.forEach((letter,i)=>{
+    setTimeout(()=>{
+      const tile=game.children[rowStart+i];
+      const front=tile.querySelector(".front");
+      const back=tile.querySelector(".back");
+      back.textContent=letter.toUpperCase();
+      back.classList.add(colors[i]);
+      front.textContent=letter.toUpperCase();
+      tile.classList.add("flip");
+    }, i*300);
+  });
+}
+
+// --- Play round ---
+function playRound(){
+  const guess=input.value.toLowerCase();
+  if(guess.length!==5) return;
+  flipTilesSequential(guess);
+  attempts++; input.value="";
+  if(guess===correctWord){
+    message.textContent=`🎉 Correct! The word was ${correctWord.toUpperCase()}`;
+    restart.style.display="inline-block"; input.disabled=true; hintBtn.disabled=true;
+  } else if(attempts===maxAttempts){
+    message.textContent=`☃️ Out of tries! The word was ${correctWord.toUpperCase()}`;
+    restart.style.display="inline-block"; input.disabled=true; hintBtn.disabled=true;
+  }
+}
+
+// --- Restart ---
+function startNewRound(){
+  attempts=0; hintsUsed=0; correctWord=words[Math.floor(Math.random()*words.length)];
+  createTiles(); createKeyboard(); message.textContent=""; hintMessage.textContent="";
+  input.value=""; input.disabled=false; restart.style.display="none"; hintBtn.disabled=false;
+}
+
+// --- Hint ---
+hintBtn.addEventListener("click", ()=>{
+  if(hintsUsed<3){
+    const wordHints=hints[correctWord]||["No hints available"];
+    hintMessage.textContent=wordHints[hintsUsed];
+    hintsUsed++;
+    if(hintsUsed===3) hintBtn.disabled=true;
+  }
+});
+
+// --- Snowflakes ---
+function createSnowflake(){
+  const snowflake=document.createElement("div");
+  snowflake.classList.add("snowflake"); snowflake.textContent="❄";
+  snowflake.style.left=Math.random()*window.innerWidth+"px";
+  snowflake.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(snowflake);
+  setTimeout(()=>snowflake.remove(),10000);
+}
+setInterval(createSnowflake,150);
+
+// --- Floating gingerbread ---
+for(let i=0;i<15;i++){
+  const bgGinger=document.createElement("div");
+  bgGinger.classList.add("bg-gingerbread");
+  bgGinger.style.left=Math.random()*window.innerWidth+"px";
+  bgGinger.style.top=Math.random()*window.innerHeight+"px";
+  bgGinger.textContent="🍪";
+  bgGinger.style.fontSize=(20+Math.random()*50)+"px";
+  bgGinger.style.animationDuration=(15+Math.random()*10)+"s";
+  bgGinger.style.animationDelay=(Math.random()*5)+"s";
+  document.body.appendChild(bgGinger);
+}
+
+// --- Initialize ---
+createTiles();
+createKeyboard();
+restart.addEventListener("click", startNewRound);
+input.addEventListener("keydown",(e)=>{ if(e.key==="Enter") playRound(); });
+
+</script>
+</body>
+</html>
